@@ -1,0 +1,35 @@
+# RoboMimic on the Raspberry Pi 5. Owner: M3.
+#
+#   docker compose -f docker/compose.yaml up --build      # start everything
+#   docker compose -f docker/compose.yaml logs -f agent   # watch the ESP32 link
+#
+# network_mode/ipc host: lets ROS 2 nodes in both containers (and on laptops on
+# the same Wi-Fi) find each other, and serves ports 8080 (video) directly.
+services:
+  agent:
+    image: microros/micro-ros-agent:humble
+    network_mode: host
+    ipc: host
+    devices:
+      - /dev/ttyAMA0:/dev/ttyAMA0
+    command: serial --dev /dev/ttyAMA0 -b 115200
+    restart: unless-stopped
+
+  robomimic:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: robomimic:humble
+    network_mode: host
+    ipc: host
+    devices:
+      - /dev/video0:/dev/video0
+    volumes:
+      - ../ros2_ws:/ws
+    working_dir: /ws
+    command: >
+      bash -c "source /opt/ros/humble/setup.bash &&
+               colcon build --symlink-install &&
+               source install/setup.bash &&
+               ros2 launch robomimic_bringup update1.launch.py"
+    restart: unless-stopped

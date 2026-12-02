@@ -1,0 +1,40 @@
+# RoboMimic human-to-robot calibration. Owners: M1 (robot ranges), M4 (human ranges).
+#
+# Every list is in joint order:
+#   [base, shoulder, elbow, wrist_pitch, wrist_roll, gripper]
+# Write every number with a decimal point (ROS 2 needs double arrays).
+#
+# human_*  : range of the value arm_tracker publishes (see geometry.py)
+#            gripper is 0 (open hand) .. 1 (fist)
+# robot_*  : servo degrees the human range maps onto. Swap min and max to
+#            reverse a joint's direction. Keep inside the ESP32 limits in
+#            firmware/esp32/include/config.h (the ESP32 clamps again anyway).
+#            gripper: robot_min = open angle, robot_max = closed angle
+# home     : pose used until a joint has been seen at least once
+
+motion_mapper:
+  ros__parameters:
+    human_min: [-45.0,  10.0,   0.0, -60.0, -90.0, 0.0]
+    human_max: [ 45.0, 170.0, 140.0,  60.0,  90.0, 1.0]
+    robot_min: [ 45.0,  45.0,  45.0,  45.0,  45.0, 60.0]
+    robot_max: [135.0, 135.0, 135.0, 135.0, 135.0, 120.0]
+    home:      [ 90.0,  90.0,  90.0,  90.0,  90.0, 60.0]
+    alpha: 0.25          # EMA smoothing: lower = smoother but slower
+    deadband_deg: 1.0    # ignore changes smaller than this
+    grip_close_above: 0.6
+    grip_open_below: 0.4
+
+arm_tracker:
+  ros__parameters:
+    camera_index: 0
+    width: 640
+    height: 480
+    fps: 30.0
+    min_visibility: 0.5
+    model_complexity: 0
+    image_every_n: 2
+    image_scale: 0.5
+
+mode_manager:
+  ros__parameters:
+    initial_mode: teleop
