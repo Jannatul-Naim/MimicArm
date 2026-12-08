@@ -114,3 +114,7 @@ python3 -m pytest src/robomimic_vision/test src/robomimic_control/test
 - Every command is clamped to each joint's limits in `config.h`, and joints never move faster than `MAX_SPEED_DEG_S`.
 - At power-up the servos jump to the home pose: rest the arm near home before switching on servo power.
 - Keep a hand on the E-stop while testing new code.
+
+## License
+
+[MIT](LICENSE)

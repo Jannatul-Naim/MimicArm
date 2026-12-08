@@ -1,17 +1,41 @@
-# PlatformIO
-.pio/
+# --- AI assistants / editors / IDEs (machine-specific, never commit) ---
+.claude/
+CLAUDE.md
+CLAUDE.local.md
 .vscode/
+.idea/
+.cursor/
+*.code-workspace
 
-# ROS 2 / colcon
+# --- Course material (kept locally, not part of the project source) ---
+Instruction/
+
+# --- PlatformIO ---
+.pio/
+
+# --- ROS 2 / colcon ---
 ros2_ws/build/
 ros2_ws/install/
 ros2_ws/log/
+build/
+install/
+log/
 
-# Python
+# --- Python ---
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.venv/
+venv/
+*.egg-info/
 
-# Editors / OS
+# --- Secrets ---
+.env
+*.pem
+*.key
+
+# --- OS / editor junk ---
 *.swp
+*~
 .DS_Store
+Thumbs.db
